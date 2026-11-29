@@ -1,0 +1,20 @@
+encyclopedia > templates > encyclopedia > search.html
+
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+Search
+{% endblock %}
+
+{% block body %}
+<h1>Search</h1>
+
+<p>Searching for {{ query }}...</p>
+<ul>
+    {% for match in matches %}
+    <a href="{% url 'article' match %}">
+        <li>{{ match }}</li>
+    </a>
+    {% endfor %}
+</ul>
+{% endblock %}

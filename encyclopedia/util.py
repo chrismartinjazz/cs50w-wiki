@@ -1,8 +1,11 @@
 import re
+import os
+from pathlib import Path
 
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def list_entries():
     """
@@ -38,3 +41,8 @@ def get_entry(title):
 
 def parse_article(contents):
     return contents.split('\n')
+
+def list_files(directory):
+    directory_path = Path(BASE_DIR) / directory
+    file_names = [file.stem for file in directory_path.iterdir() if file.is_file()]
+    return file_names

@@ -19,3 +19,14 @@ def article(request, title):
         return render(request, "encyclopedia/page_not_found.html", {
             "title": title
         })
+
+def search(request):
+    query = request.GET.get('q')
+    entries = util.list_files("entries")
+    if query in entries:
+        return article(request, query)
+    else:
+        matches = [entry for entry in entries if query in entry]
+        return render(request, "encyclopedia/search.html", {
+            "matches": matches
+        })
