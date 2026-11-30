@@ -46,3 +46,9 @@ def list_files(directory):
     directory_path = Path(BASE_DIR) / directory
     file_names = [file.stem for file in directory_path.iterdir() if file.is_file()]
     return file_names
+
+def create_file(directory, title, content):
+    filepath = Path(BASE_DIR) / directory / f"{title}.md"
+    with open(filepath, "x") as f:
+        f.write(content)
+
