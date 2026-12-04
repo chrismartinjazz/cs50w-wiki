@@ -1,3 +1,5 @@
+import random
+
 from django import forms
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
@@ -9,6 +11,8 @@ class NewEntryForm(forms.Form):
     title = forms.CharField(label="Title", max_length=60)
     content = forms.CharField(widget=forms.Textarea)
 
+class EditEntryForm(forms.Form):
+    content = forms.CharField(widget=forms.Textarea)
 
 def index(request):
     return render(request, "encyclopedia/index.html", {
@@ -52,7 +56,7 @@ def add(request):
                     "error": "An article with the selected name already exists. Choose a different name.",
                 })
             else:
-                util.create_file("entries", title, content)
+                util.write_file("entries", title, content)
                 return article(request, title)
         else:
             return render(request, "encyclopedia/add.html", {
@@ -62,4 +66,33 @@ def add(request):
     else:
         return render(request, "encyclopedia/add.html", {
             "form": NewEntryForm(),
+        })
+
+def edit(request, title):
+    content = util.get_entry(title)
+    if request.method == "POST":
+        form = EditEntryForm(request.POST)
+        if form.is_valid():
+            content = form.cleaned_data["content"]
+            util.write_file("entries", title, content)
+            return article(request, title)
+    else:
+        if content:
+            form = EditEntryForm({'content': content})
+            return render(request, "encyclopedia/edit.html", {
+                "title": title,
+                "form": form
+            })
+        else:
+            return render(request, "encyclopedia/page_not_found.html", {
+                "title": title
+            })
+
+def random_page(request):
+    entries = util.list_files("entries")
+    if len(entries) > 0:
+        return article(request, random.choice(entries))
+    else:
+        return render(request, "encyclopedia/page_not_found.html", {
+            "title": "Random Page"
         })
