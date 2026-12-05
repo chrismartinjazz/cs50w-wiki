@@ -1,7 +1,7 @@
 import re
 
 def main():
-    with open("test1.md", "r") as f:
+    with open("CSS.md", "r") as f:
         raw_text = f.read()
     
     output = parse_md_to_html(raw_text)

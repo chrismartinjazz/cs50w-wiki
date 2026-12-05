@@ -6,8 +6,6 @@
 
 {% block body %}
 <a href="{% url 'edit' title %}">Edit</a>
-{% for line in contents %}
-<p>{{ line }}</p>
-{% endfor %}
+{{ contents|safe }}
 
 {% endblock %}
