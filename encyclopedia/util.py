@@ -51,5 +51,6 @@ def list_files(directory):
 
 def write_file(directory, title, content):
     filepath = Path(BASE_DIR) / directory / f"{title}.md"
+    cleaned_content = content.replace("\r\n", "\n")
     with open(filepath, "w") as f:
-        f.write(content)
+        f.write(cleaned_content)

@@ -6,7 +6,6 @@ Edit Entry
 
 {% block body %}
 
-<p>encyclopedia > templates > encyclopedia > edit.html</p>
 <h1>Edit Entry</h1>
 
 {% if error %}
@@ -16,7 +15,7 @@ Edit Entry
 <form action="{% url 'edit' title %}" method="post">
     {% csrf_token %}
     {{ form }}
-    <input type="submit" value="Edit Entry">
+    <input type="submit" value="Save">
 </form>
 
 {% endblock %}

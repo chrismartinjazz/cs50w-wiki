@@ -7,8 +7,8 @@ def md_to_html(raw_text):
     [links](/link), and paragraphs.
     """
     
-    output = []
     cleaned_lines = split_and_clean_lines(raw_text)
+    output = []
     for line in cleaned_lines:
         output += [parse_line(line)]
     return " ".join(output)
@@ -38,5 +38,5 @@ def handle_paragraph(text):
 
 def handle_formatting(text):
     replaced_bold_tags = re.sub(r"\*\*(.*?)\*\*", r"<b>\1</b>", text)
-    replaced_links = re.sub(r"\[(.*)\]\((.*)\)", r'<a href="\2">\1</a>', replaced_bold_tags)
+    replaced_links = re.sub(r"\[(.*?)\]\((.*?)\)", r'<a href="\2">\1</a>', replaced_bold_tags)
     return replaced_links
