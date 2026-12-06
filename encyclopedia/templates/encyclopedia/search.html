@@ -9,6 +9,8 @@ Search
 <h1>Search</h1>
 
 <p>Searching for {{ query }}...</p>
+
+{% if matches %}
 <ul>
     {% for match in matches %}
     <a href="{% url 'article' match %}">
@@ -16,4 +18,10 @@ Search
     </a>
     {% endfor %}
 </ul>
+
+{% else %}
+<p>No matching entries found.</p>
+
+{% endif %}
+
 {% endblock %}
